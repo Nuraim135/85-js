@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>☀🌻Добро пожаловать в онлайн магазин Нур☀🌻</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fdf6f0;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: lightsalmon;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .item {
+      width: 220px;
+      background-color: wheat;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 8px 12px rgba(107, 76, 59, 0.15);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .item img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      object-fit: cover;
+      height: 280px;
+    }
+    .item h3 {
+      margin: 10px 0 6px;
+      font-weight: 600;
+      color: white;
+    }
+    .item p {
+      margin: 0 0 10px;
+      color: black;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #cfa48a;
+      color: #fff;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 3px 6px rgba(207, 164, 138, 0.5);
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background: #b7896f;
+    }
+    @media (max-width: 600px) {
+      .item {
+        width: 100%;
+      }
+      body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+  img {
+  width: 90%;
+  max-width: 500px;
+  display: block;
+  margin: 40px auto;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+    .controls {
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid #999;
+      background-color: #e0e0e0;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #d0d0d0;
+    }
+    }
+  </style>
+</head>
+<body>
+  <h1>☀🌻Добро пожаловать в онлайн магазин Нур☀🌻</h1>
+  <div class="container" id="productContainer">
+
+    <!-- Футболки (25 шт) -->
+    <!-- Используем picsum.photos с id от 101 до 125 -->
+    <!-- Описания и цены примерно -->
+    <div class="item"><img src="data:image/jpeg;base64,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" alt="Футболка 1" />
+      <h3>Футболка 1</h3>
+      <p>Oversize, белый</p>
+      <p><b>Цена:</b> 850 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://pro-color.ru/wa-data/public/shop/products/80/11/31180/images/133978/133978.970.jpg" alt="Футболка 2" />
+      <h3>Футболка 2</h3>
+      <p>Oversize,черный</p>
+      <p><b>Цена:</b> 1150 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://shuclothes.com/storage/19678/shu_20.4.239249_1.jpg" alt="Футболка 3" />
+      <h3>Футболка 3</h3>
+      <p>Oversize, розовая</p>
+      <p><b>Цена:</b> 950 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://1souvenir.ru/upload/iblock/623/2wu8j9a6k4iby0a96oy23qtvs2bu8cik.webp" alt="Футболка 4" />
+      <h3>Футболка 4</h3>
+      <p>Oversize, фиолетовая</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://colapsar.ru/upload/iblock/ee8/2s9q3ahf05zlkywcbe00w34q5h2qmhta.jpg" alt="Футболка 5" />
+      <h3>Футболка 5</h3>
+      <p>Oversize, красная</p>
+      <p><b>Цена:</b> 750 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://1souvenir.ru/upload/iblock/ece/o6ymmylb6ttgeae7yk7t7ml2750n04m3.webp" alt="Футболка 6" />
+      <h3>Футболка 6</h3>
+      <p>Oversize, оранжевая</p>
+      <p><b>Цена:</b> 1000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://notenot.com.ua/image/cache/Oversize%20women/Yellow/kupiti-zhinochu-futbolku-oversajz-zhovtogo-koloru-480x720.jpg" alt="Футболка 7" />
+      <h3>Футболка 7</h3>
+      <p>Oversize, желтая</p>
+      <p><b>Цена:</b>700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-14.wbbasket.ru/vol2184/part218456/218456178/images/big/1.webp" alt="Футболка 8" />
+      <h3>Футболка 8</h3>
+      <p>Oversize, голубая</p>
+      <p><b>Цена:</b>1500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://static.staff-clothes.com/uploads/media/image_product/0003/04/62eb6b1c89054f7687a4ea669b6a6a11.jpeg" alt="Футболка 9" />
+      <h3>Футболка 9</h3>
+      <p>Oversize, синяя</p>
+      <p><b>Цена:</b>1450 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://laluna.com.ua/image/cache/catalog/easyphoto/0503202408_photo_2024-03-01_19-25-56_(2)-crop-930x1080.jpg" alt="Футболка 10" />
+      <h3>Футболка 10</h3>
+      <p>Oversize, зеленая</p>
+      <p><b>Цена:</b>1600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://mai.com.ru/wp-content/uploads/2024/07/1a1738a24198427ba1e2518a0c331844.jpg" alt="Футболка 11" />
+      <h3>Футболка 11</h3>
+      <p>Oversize, коричневая</p>
+      <p><b>Цена:</b>1650 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ4aSEp3xeEgmwLQmQ0hIqe4YCCA112zWUcQ&s" alt="Футболка 12" />
+      <h3>Футболка 12</h3>
+      <p>Oversize, серая</p>
+      <p><b>Цена:</b>999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://fashion-ua.com.ua/img/uploads/7294/premed/photo_2022-04-11_17-07-28tvyq2_med.jpg" alt="Футболка 13" />
+      <h3>Футболка 13</h3>
+      <p>Oversize, бежевая</p>
+      <p><b>Цена:</b>2000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://ir.ozone.ru/s3/multimedia-1-f/c400/7241462331.jpg" alt="Футболка 14" />
+      <h3>Футболка 14</h3>
+      <p>Обтягиваюшая, белая Футболка</p>
+      <p><b>Цена:</b>500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://ir.ozone.ru/s3/multimedia-c/c1000/6751749288.jpg" alt="Футболка 15" />
+      <h3>Футболка 15</h3>
+      <p>Обтягиваюшая, черная Футболка</p>
+      <p><b>Цена:</b>1000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://ir.ozone.ru/s3/multimedia-1-u/c400/7606299450.jpg" alt="Футболка 16" />
+      <h3>Футболка 16</h3>
+      <p>Обтягиваюшая, розовая Футболка</p>
+      <p><b>Цена:</b>999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-10.wbbasket.ru/vol1600/part160056/160056048/images/big/1.webp" alt="Футболка 17" />
+      <h3>Футболка 17</h3>
+      <p>Обтягиваюшая, фиолетовая Футболка</p>
+      <p><b>Цена:</b>650 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-12.wbbasket.ru/vol1838/part183828/183828085/images/c516x688/1.webp" alt="Футболка 18" />
+      <h3>Футболка 18</h3>
+      <p>Обтягиваюшая, красная Футболка</p>
+      <p><b>Цена:</b>700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm_KoL9s2k9lK03HBvifjrHUX62_2u8PImPg&s" alt="Футболка 19" />
+      <h3>Футболка 19</h3>
+      <p>Обтягиваюшая, оранжевая Футболка</p>
+      <p><b>Цена:</b>700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-24.wbbasket.ru/vol4190/part419097/419097756/images/c516x688/1.webp" alt="Футболка 20" />
+      <h3>Футболка 20</h3>
+      <p>Обтягиваюшая, желтая Футболка</p>
+      <p><b>Цена:</b>800 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://tvoe.ru/img/1ciapoq/product/754/1005/8/4660303440512-1.jpg" alt="Футболка 21" />
+      <h3>Футболка 21</h3>
+      <p>Обтягиваюшая, голубая Футболка</p>
+      <p><b>Цена:</b>900 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-22.wbbasket.ru/vol3911/part391197/391197924/images/c516x688/1.webp" alt="Футболка 22" />
+      <h3>Футболка 22</h3>
+      <p>Обтягиваюшая, синяя Футболка</p>
+      <p><b>Цена:</b>850 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-23.wbbasket.ru/vol4047/part404738/404738173/images/c516x688/1.webp" alt="Футболка 23" />
+      <h3>Футболка 23</h3>
+      <p>Обтягиваюшая, зеленая Футболка</p>
+      <p><b>Цена:</b>999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-24.wbbasket.ru/vol4302/part430250/430250048/images/c516x688/1.webp" alt="Футболка 24" />
+      <h3>Футболка 24</h3>
+      <p>Обтягиваюшая, коричневая Футболка</p>
+      <p><b>Цена:</b>550 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-14.wbbasket.ru/vol2164/part216483/216483423/images/big/1.webp" alt="Футболка 25" />
+      <h3>Футболка 25</h3>
+      <p>Обтягиваюшая, серая Футболка</p>
+      <p><b>Цена:</b>650 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <!-- добавь еще  футболки с id 104...125 -->
+
+    <!-- Платья (25 шт) -->
+    <!-- picsum.photos с id 201..225 -->
+    <div class="item"><img src="https://i.pinimg.com/736x/56/c3/5a/56c35ac3e9bed22f9dd0fd1319cfb8ed.jpg" alt="Платье 1" />
+      <h3>Платье 1</h3>
+      <p>Летнее, белое-платье</p>
+      <p><b>Цена:</b> 1500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-10.wbbasket.ru/vol1414/part141413/141413989/images/big/1.webp" alt="Платье 2" />
+      <h3>Платье 2</h3>
+      <p>Летнее, черное-платье</p>
+      <p><b>Цена:</b> 1350 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-10.wbbasket.ru/vol1444/part144477/144477727/images/big/1.webp" alt="Платье 3" />
+      <h3>Платье 3</h3>
+      <p>Летнее, розовое-платье</p>
+      <p><b>Цена:</b>4000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-05.wbbasket.ru/vol795/part79590/79590429/images/big/1.webp" alt="Платье 4" />
+      <h3>Платье 4</h3>
+      <p>Летнее, фиолетовое-платье</p>
+      <p><b>Цена:</b>3500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-14.wbbasket.ru/vol2186/part218657/218657397/images/big/1.webp" alt="Платье 5" />
+      <h3>Платье 5</h3>
+      <p>Летнее, красное-платье</p>
+      <p><b>Цена:</b>2500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://basket-15.wbbasket.ru/vol2362/part236240/236240666/images/c516x688/1.webp" alt="Платье 6" />
+      <h3>Платье 6</h3>
+      <p>Летнее, оранжевое-платье</p>
+      <p><b>Цена:</b>3000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://content.rozetka.com.ua/goods/images/big/331042209.jpg" alt="Платье 7" />
+      <h3>Платье 7</h3>
+      <p>Летнее, желтое-платье</p>
+      <p><b>Цена:</b>3999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-10.wbbasket.ru/vol1414/part141413/141413954/images/big/1.webp" alt="Платье 8" />
+      <h3>Платье 8</h3>
+      <p>Летнее, голубое-платье</p>
+      <p><b>Цена:</b>2500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcWHOM02V-ydhJ6Mp0tqSxmp1idluID-gnJA&s" alt="Платье 9" />
+      <h3>Платье 9</h3>
+      <p>Летнее, синее-платье</p>
+      <p><b>Цена:</b>1500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://img.joomcdn.net/3647b86239fbc3eea8bfb0013a6689036320085a_original.jpeg" alt="Платье 10" />
+      <h3>Платье 10</h3>
+      <p>Летнее, зеленое-платье</p>
+      <p><b>Цена:</b>1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-15.wbbasket.ru/vol2272/part227236/227236698/images/big/1.webp" alt="Платье 10" />
+      <h3>Платье 11</h3>
+      <p>Летнее, коричневое-платье</p>
+      <p><b>Цена:</b>4500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://ae04.alicdn.com/kf/S07b9721edcc04352bc9203bbefece52fy.png" alt="Платье 10" />
+      <h3>Платье 12</h3>
+      <p>Летнее, серое-платье</p>
+      <p><b>Цена:</b>2500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ24a-o71cHR9QKidDzrvvde5e2zIJzd6dF4Q&s" alt="Платье 10" />
+      <h3>Платье 13</h3>
+      <p>Летнее, бежевое-платье</p>
+      <p><b>Цена:</b>2600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://rostov.unirenter.ru/upload/resize_cache/iblock/c8d/260_390_1/3fm4oatamkaoqt47kgsygso8pq3tjnlx.jpg" alt="Платье 10" />
+      <h3>Платье 14</h3>
+      <p>Платье на выпускной белое</p>
+      <p><b>Цена:</b>5000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://lucky-dress.ru/upload/cssinliner_webp/resize_cache/iblock/c23/330_485_240cd750bba9870f18aada2478b24840a/vpta89rzc417hjtivzlq0fg0m4fgmfbh.webp" alt="Платье 10" />
+      <h3>Платье 15</h3>
+      <p>Платье на выпускной черное</p>
+      <p><b>Цена:</b>4500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://tvcenter.ru/wp-content/uploads/2021/05/dress.jpg" alt="Платье 10" />
+      <h3>Платье 16</h3>
+      <p>Платье на выпускной розовое</p>
+      <p><b>Цена:</b>10500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN5fEydrMBuYDiobEcZsaNBkIoxf4aAhs_-Q&s" alt="Платье 10" />
+      <h3>Платье 17</h3>
+      <p>Платье на выпускной фиолетовое</p>
+      <p><b>Цена:</b>8500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://www.sv-valens.ru/wp-content/uploads/2017/11/julienne_1.jpg" alt="Платье 10" />
+      <h3>Платье 18</h3>
+      <p>Платье на выпускной красное</p>
+      <p><b>Цена:</b>7500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://ae04.alicdn.com/kf/S011912863f924469b032fa7de0e59da0R.jpg" alt="Платье 10" />
+      <h3>Платье 19</h3>
+      <p>Платье на выпускной оранжевое</p>
+      <p><b>Цена:</b>9999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://i.pinimg.com/736x/b7/f1/15/b7f1152d9bdeec1c7a2e3dd540568160.jpg" alt="Платье 10" />
+      <h3>Платье 20</h3>
+      <p>Платье на выпускной желтое</p>
+      <p><b>Цена:</b>5000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShJNnUytMm_654SATAfJyQaKU7LMej2tKjaw&s" alt="Платье 10" />
+      <h3>Платье 21</h3>
+      <p>Платье на выпускной голубое</p>
+      <p><b>Цена:</b>6999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://ae04.alicdn.com/kf/S841eb98f8c3e4e838244242c9f1d2e78h.jpg" alt="Платье 10" />
+      <h3>Платье 22</h3>
+      <p>Платье на выпускной синее</p>
+      <p><b>Цена:</b>10000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://salon-zhozefina.ru/UserFiles/Image/img6138_29273_big.jpg" alt="Платье 10" />
+      <h3>Платье 23</h3>
+      <p>Платье на выпускной зеленое</p>
+      <p><b>Цена:</b>5000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKRPrEXGIe8vLPSTL3ZRsMt7-YH4Yu8K1Fkw&s" alt="Платье 10" />
+      <h3>Платье 24</h3>
+      <p>Платье на выпускной коричневое</p>
+      <p><b>Цена:</b>17000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://novosib.unirenter.ru/upload/resize_cache/iblock/562/260_390_1/go5bcwk1x4pljcuhmbeqbxrganb6j6oy.jpg" alt="Платье 10" />
+      <h3>Платье 25</h3>
+      <p>Платье на выпускной серое</p>
+      <p><b>Цена:</b>13700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    
+    <!-- еще  платья с id 203...225 -->
+
+    <!-- Штаны (25 шт) -->
+    <!-- picsum.photos с id 301..325 -->
+    <div class="item"><img src="https://cdn-sh1.vigbo.com/shops/1352/products/4999385/images/3-bf752b6301078257e0287cc2d8aadb1d.jpg" alt="Штаны 1" />
+      <h3>Штаны 1</h3>
+      <p>Штаны белое</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://basket-15.wbbasket.ru/vol2326/part232661/232661751/images/big/1.webp" alt="Штаны 1" />
+      <h3>Штаны 2</h3>
+      <p>Штаны черные</p>
+      <p><b>Цена:</b> 1450 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://bigstar.by/product_images/350010600(1)_2.jpg" alt="Штаны 1" />
+      <h3>Штаны 3</h3>
+      <p>Штаны розовые</p>
+      <p><b>Цена:</b>1000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://ae04.alicdn.com/kf/S01a7ddee0bf943969597f95f258a25c4Q.jpg_480x480.jpg" alt="Штаны 1" />
+      <h3>Штаны 4</h3>
+      <p>Штаны фиолетовое</p>
+      <p><b>Цена:</b> 1500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://codered.su/files/products/4u5a5809.1024x1024w.jpg?97735ae4645cccf6d667540dd1993890" alt="Штаны 1" />
+      <h3>Штаны 5</h3>
+      <p>Штаны красный</p>
+      <p><b>Цена:</b> 990 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPb5cFDbIBx1pekQtOKjTaxdIgeUrnM2X2Gw&s" alt="Штаны 1" />
+      <h3>Штаны 6</h3>
+      <p>Штаны оранжевые</p>
+      <p><b>Цена:</b>999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://basket-15.wbbasket.ru/vol2314/part231407/231407357/images/big/1.webp" alt="Штаны 1" />
+      <h3>Штаны 7</h3>
+      <p>Штаны желтые</p>
+      <p><b>Цена:</b>1100 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://yana.ru/upload/iblock/e82/pudl1nx85pvlz1l38q8sz7f1or5p4mou/Bez-imeni_1-_-2024_05_15T160959.852.webp" alt="Штаны 1" />
+      <h3>Штаны 8</h3>
+      <p>Штаны голубое</p>
+      <p><b>Цена:</b>1550 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://bellbimbo.by/storage/app/uploads/public/649/1aa/5e4/6491aa5e41bec804956477.jpg" alt="Штаны 1" />
+      <h3>Штаны 9</h3>
+      <p>Штаны синее</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://ae04.alicdn.com/kf/S34df9f16c3df440d8eaaf5f0b0843b8ft.jpg_480x480.jpg" alt="Штаны 1" />
+      <h3>Штаны 10</h3>
+      <p>Штаны коричневое</p>
+      <p><b>Цена:</b> 1250 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://ae04.alicdn.com/kf/S2f8b6572024c4c3e9ccdb43f00721615r.jpg" alt="Штаны 1" />
+      <h3>Штаны 11</h3>
+      <p>Штаны серые</p>
+      <p><b>Цена:</b> 1600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://basket-15.wbbasket.ru/vol2388/part238800/238800294/images/c516x688/1.webp" alt="Штаны 1" />
+      <h3>Штаны 12</h3>
+      <p>Штаны бежевые</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://cdn.zenden.cloud/lSkRiFoGrLcZ6f3dUbXULTnIXN1RRrNA_N-4yeOlBvQ/resize:fill:627:815:false:false:ce:0:0/aHR0cHM6Ly9tYXNjb3R0ZS5ydS91cGxvYWQvaWJsb2NrLzg2NC9qaDFmZjJ1Nm9nOWNkY29qYjkzejI3OTI2M2RlaWdvdy5qcGc.jpg" alt="Штаны 1" />
+      <h3>Шорты 13</h3>
+      <p>шорты белые</p>
+      <p><b>Цена:</b>990 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://www.basketshop.ru/files/catalog/33884/939608-011(2).jpg" alt="Штаны 1" />
+      <h3>Шорты 14</h3>
+      <p>Шорты черные</p>
+      <p><b>Цена:</b>1450 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9P98iGJtfCwhKTax0vOQtjmR9Vl2M0uJ6Pw&s" alt="Штаны 1" />
+      <h3>Шорты 15</h3>
+      <p>Шорты розовые</p>
+      <p><b>Цена:</b> 1100 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeX5fTMvgBnMQOqanQQRBSlT9pT1Fspi6zqw&s" alt="Штаны 1" />
+      <h3>Шорты 16</h3>
+      <p>Шорты фиолетовые</p>
+      <p><b>Цена:</b>999 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://basket-02.wbbasket.ru/vol257/part25713/25713316/images/big/1.webp" alt="Штаны 1" />
+      <h3>Шорты 17</h3>
+      <p>Шорты красные</p>
+      <p><b>Цена:</b> 1299 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+      <div class="item"><img src="https://a.lmcdn.ru/img389x562/M/P/MP002XW0MXV1_20459080_1_v2_2x.jpg" alt="Штаны 1" />
+      <h3>Штаны 18</h3>
+      <p>Штаны оранжевые</p>
+      <p><b>Цена:</b> 1350 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-10.wbbasket.ru/vol1497/part149763/149763931/images/big/1.webp" alt="Штаны 1" />
+      <h3>Шорты 19</h3>
+      <p>Шорты желтые</p>
+      <p><b>Цена:</b> 1199 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://goods-photos.static1-sima-land.com/items/6744991/0/700-nw.jpg" alt="Штаны 1" />
+      <h3>Штаны 20</h3>
+      <p>Штаны голубые</p>
+      <p><b>Цена:</b> 1500 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://kogankids.ru/upload/iblock/556/4t3nrqc9gqklzzwoxrvqwx7ch5u40sex.jpg" alt="Штаны 1" />
+      <h3>Шорты 21</h3>
+      <p>Шорты синие</p>
+      <p><b>Цена:</b> 1340 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://media.ultra-shop.com/images/75/53/25709dee1d14c923db32145b80c7.jpg" alt="Штаны 1" />
+      <h3>Шорты 22</h3>
+      <p>Шорты зеленые</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://friendfunction.ru/upload/iblock/3d9/ii20r7j7hk8ukcihb6bg69h6jluoqvse/shorty_mech_cinnamon-_7_.jpg" alt="Штаны 1" />
+      <h3>Шорты 23</h3>
+      <p>Шорты коричневые</p>
+      <p><b>Цена:</b> 1000 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-10.wbbasket.ru/vol1528/part152824/152824908/images/c516x688/1.webp" alt="Штаны 1" />
+      <h3>Шорты 24</h3>
+      <p>Шорты серые</p>
+      <p><b>Цена:</b> 1199 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0CVDeIscDrQ6QydrGFqle6RweD-gM9B5nrw&s" alt="Штаны 1" />
+      <h3>Шорты 25</h3>
+      <p>Шорты бежевый</p>
+      <p><b>Цена:</b> 1099 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <!-- еще 24 штанов с id 302..325 -->
+
+    <!-- Головные уборы (25 шт) -->
+    <!-- picsum.photos с id 401..425 -->
+    <div class="item"><img src="https://ir-3.ozone.ru/s3/multimedia-f/c1000/6642373767.jpg" alt="Головной убор 1" />
+      <h3>Кепка 1</h3>
+      <p>Кепка белая</p>
+      <p><b>Цена:</b> 600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-02.wbbasket.ru/vol282/part28243/28243670/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Кепка 2</h3>
+      <p>Кепка черная</p>
+      <p><b>Цена:</b> 600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr4jTPHzDBSzIFUjWL2EsuOQccKOqtec3sMQ&s" alt="Головной убор 1" />
+      <h3>Кепка 3</h3>
+      <p>Кепка розовая</p>
+      <p><b>Цена:</b> 600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-10.wbbasket.ru/vol1504/part150417/150417172/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Кепка 4</h3>
+      <p>Кепка фиолетовая</p>
+      <p><b>Цена:</b> 600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://stroysklad.ru/image/cache/catalog/pics/kepka-beicbolka-kracnaya-9991-500x500.jpg" alt="Головной убор 1" />
+      <h3>Кепка 5</h3>
+      <p>Кепка красная</p>
+      <p><b>Цена:</b> 600 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://art-sfera.info/assets/images/products/91185/3363.20-1-tif-1000x1000.jpg" alt="Головной убор 1" />
+      <h3>Панама 6</h3>
+      <p>Панама оранжевая</p>
+      <p><b>Цена:</b> 700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://4kraski.ru/assets/images/products/36716/3363.80-1-tif-1000x1000.jpg" alt="Головной убор 1" />
+      <h3>Панама 7</h3>
+      <p>Панама желтая</p>
+      <p><b>Цена:</b> 700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://www.admos-gifts.ru/product600x600xffffff/i/product/1113363.14.jpg" alt="Головной убор 1" />
+      <h3>Панама 8</h3>
+      <p>Панама голубая</p>
+      <p><b>Цена:</b> 700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://express72.ru/upload/iblock/925/p84a09nj66t883a2iiksp0m6s5523ts0/3363.44_1_tif_1000x1000.jpg" alt="Головной убор 1" />
+      <h3>Панама 9</h3>
+      <p>Панама синяя</p>
+      <p><b>Цена:</b> 700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://illan-gifts.ru/api/image/767x320-fitnu/panama-us-basic-havana-zelenaia-1137850.jpeg" alt="Головной убор 1" />
+      <h3>Панама 10</h3>
+      <p>Панама зеленая</p>
+      <p><b>Цена:</b> 700 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-15.wbbasket.ru/vol2345/part234546/234546841/images/c516x688/1.webp" alt="Головной убор 1" />
+      <h3>Шляпа для пляжа 11</h3>
+      <p>Шляпа коричневая</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-05.wbbasket.ru/vol743/part74331/74331498/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Шляпа для пляжа 12</h3>
+      <p>Шляпа серая</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7cmGfKjVT6y2iK8MOTkJHv_upFCA4yIeULg&s" alt="Головной убор 1" />
+      <h3>Шляпа для пляжа 13</h3>
+      <p>Шляпа бежевая</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoRrDwE_gMgrE7u6A_Bp3yA40XvUmoL-sCAg&s" alt="Головной убор 1" />
+      <h3>Шляпа для пляжа 14</h3>
+      <p>Шляпа белая</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://thumbs.dreamstime.com/b/%D1%87%D0%B5%D1%80%D0%BD%D0%B0%D1%8F-%D1%88%D0%BB%D1%8F%D0%BF%D0%B0-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D1%8B-%D0%BD%D0%BE%D1%81%D1%8F-%D0%BD%D0%B0-%D0%BF%D0%BB%D1%8F%D0%B6%D0%B5-111583162.jpg" alt="Головной убор 1" />
+      <h3>Шляпа для пляжа 15</h3>
+      <p>Шляпа черная</p>
+      <p><b>Цена:</b> 1200 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-04.wbbasket.ru/vol680/part68087/68087947/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Бандана</h3>
+      <p>Бандана розовая 16</p>
+      <p><b>Цена:</b> 800 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://basket-01.wbbasket.ru/vol129/part12946/12946042/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Бандана</h3>
+      <p>Бандана фиолетовая 18</p>
+      <p><b>Цена:</b> 800 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <div class="item"><img src="https://images.shafastatic.net/931786026" alt="Головной убор 1" />
+      <h3>Бандана</h3>
+      <p>Бандана красная 19</p>
+      <p><b>Цена:</b> 800 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+   <div class="item"><img src="https://basket-04.wbbasket.ru/vol680/part68087/68087727/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Бандана 20</h3>
+      <p>Бандана оранжевая </p>
+      <p><b>Цена:</b> 800 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+     <div class="item"><img src="https://basket-04.wbbasket.ru/vol686/part68647/68647523/images/big/1.webp" alt="Головной убор 1" />
+      <h3>Бандана 21</h3>
+      <p>Бандана желтая </p>
+      <p><b>Цена:</b> 800 сом</p>
+      <a href="https://wa.me/226030328" class="btn" target="_blank">Купить</a>
+    </div>
+    <!-- еще 24 головных уборов с id 402..425 -->
+  </div>
+  <script>
+    window.addEventListener('load', () => {
+      const items = document.querySelectorAll('.item');
+      items.forEach((item, i) => {
+        setTimeout(() => {
+          item.classList.add('visible');
+        }, i * 30);
+      });
+    });
+  </script>
+  <h1>Немного об этой онлайн магазине ☀🌻Нур☀🌻</h1>
+  <h2>У нас все оригинально и у нас есть еше другие онлайн магазины и по световой текстуре у нас это можно сказать этот онлайн мазазин все однотонно так что можете зайти в другие наши онлайн магазины и этой всей одеждой все есть размеры<h2>
+    
+  </h2>
+<img id="slider" src="https://static2.issaplus.com/wa-data/public/shop/products/62/86/118662/images/228551/228551.600x900.jpg" alt="Слайд">
+<img id="slider" src="https://stanstyle.com/uploads/images/0-LO102949.jpg" alt="Слайд">
+  <div class="controls">
+    <button onclick="prevImage()">Назад</button>
+    <button onclick="nextImage()">Вперёд</button>
+  </div>
+
+  <script>
+    const images = [
+      'images/photo1.jpg',
+      'images/photo2.jpg',
+      'images/photo3.jpg'
+    ];
+
+    let currentIndex = 0;
+    const slider = document.getElementById('slider');
+
+    function showImage(index) {
+      slider.src = images[index];
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    }
+  </script>
+
+</body>
+</html>
